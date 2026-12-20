@@ -1,0 +1,2 @@
+.empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--sp-2); padding: var(--sp-7) var(--sp-5); color: var(--c-grey-700); border: 1px dashed var(--c-grey-300); border-radius: var(--r-lg); background: var(--c-white); }
+.empty h2 { margin: var(--sp-2) 0 0; color: var(--c-ink); }

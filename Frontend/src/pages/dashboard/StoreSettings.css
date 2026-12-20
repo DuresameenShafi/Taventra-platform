@@ -1,0 +1,22 @@
+.store-grid { display: grid; grid-template-columns: 1fr 320px; gap: var(--sp-5); align-items: start; }
+.store-grid aside { position: sticky; top: var(--sp-4); }
+.store-url { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin: var(--sp-3) 0; }
+.store-url code { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; padding: var(--sp-3); background: var(--c-emerald-50); border-radius: var(--r-md); font-size: var(--fs-sm); }
+.checklist { list-style: none; margin: var(--sp-4) 0; padding: 0; display: grid; gap: var(--sp-2); }
+.checklist li { display: flex; align-items: flex-start; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--c-grey-700); }
+.checklist li svg { flex: none; margin-top: 2px; } .checklist li.is-ok { color: var(--c-emerald-700); }
+.checklist small { color: var(--c-grey-500); }
+.upload { display: flex; align-items: flex-start; flex-wrap: wrap; gap: var(--sp-4); }
+.upload .field { flex: 1 1 220px; min-width: 0; }
+.upload__preview { display: grid; gap: var(--sp-1); justify-items: start; margin-top: 1.4rem; }
+.upload__preview img { width: 72px; height: 72px; object-fit: contain; border: 1px solid var(--c-grey-300); border-radius: var(--r-md); background: var(--c-white); }
+.upload__preview--wide img { width: 160px; height: 72px; object-fit: cover; }
+.upload__remove { color: var(--c-danger); display: inline-flex; align-items: center; gap: var(--sp-1); min-height: 32px; }
+.store-preview { border: 1px solid var(--c-grey-100); border-radius: var(--r-md); overflow: hidden; background: var(--c-cream); margin-bottom: var(--sp-3); }
+.store-preview__bar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); background: var(--c-white); color: var(--brand); font-family: var(--font-display); }
+.store-preview__bar img { width: 22px; height: 22px; object-fit: contain; }
+.store-preview__hero { display: grid; gap: var(--sp-2); justify-items: start; padding: var(--sp-5) var(--sp-4); background: var(--brand) center / cover; color: var(--brand-contrast); }
+.store-preview__hero strong { font-family: var(--font-display); font-size: var(--fs-lg); line-height: 1.15; }
+.store-preview__hero span { font-size: var(--fs-sm); opacity: 0.92; }
+.store-preview__hero i { font-style: normal; font-size: 0.8rem; font-weight: 600; padding: var(--sp-1) var(--sp-3); background: #fff; color: var(--c-ink); border-radius: var(--r-sm); }
+@media (max-width: 1000px) { .store-grid { grid-template-columns: 1fr; } .store-grid aside { position: static; } }

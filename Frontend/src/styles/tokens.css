@@ -1,0 +1,40 @@
+:root {
+  --c-emerald-900: #0b3a2c;
+  --c-emerald-700: #0f4c3a;
+  --c-emerald-600: #17644d;
+  --c-emerald-100: #dcebe4;
+  --c-emerald-50: #eef5f1;
+  --c-cream: #f6f2e9;
+  --c-white: #ffffff;
+  --c-ink: #17201c;
+  --c-grey-700: #44504a;
+  --c-grey-500: #76817b;
+  --c-grey-300: #d3d8d4;
+  --c-grey-100: #eceeeb;
+  --c-brass: #a9833a;
+  --c-danger: #b3362b;
+  --c-danger-bg: #fbeceb;
+  --c-warn: #9a6a12;
+  --c-warn-bg: #fbf1dc;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.5rem;
+
+  --sp-1: 0.25rem; --sp-2: 0.5rem; --sp-3: 0.75rem; --sp-4: 1rem;
+  --sp-5: 1.5rem; --sp-6: 2rem; --sp-7: 3rem; --sp-8: 4.5rem;
+
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(15, 40, 30, 0.06);
+  --shadow-md: 0 6px 24px rgba(15, 40, 30, 0.08);
+  --ease: 160ms ease;
+
+  /* Storefront brand colors are overridden per business at runtime. */
+  --brand: var(--c-emerald-700);
+  --brand-contrast: #ffffff;
+}

@@ -1,0 +1,9 @@
+.modal { border: 0; border-radius: var(--r-lg); padding: 0; width: min(480px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); box-shadow: var(--shadow-md); }
+.modal--wide { width: min(680px, calc(100vw - 2rem)); }
+.modal::backdrop { background: rgba(10, 30, 22, 0.5); }
+.modal__inner { padding: var(--sp-5); }
+.modal__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+.modal__head h2 { margin: 0; }
+.modal__close { background: none; border: 0; cursor: pointer; min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: var(--r-md); }
+.modal__close:hover { background: var(--c-grey-100); }
+.modal__actions { display: flex; justify-content: flex-end; gap: var(--sp-2); margin-top: var(--sp-4); flex-wrap: wrap; }

@@ -1,0 +1,3 @@
+.logo-upload { display: flex; align-items: flex-start; gap: var(--sp-4); }
+.logo-upload .field { flex: 1; min-width: 0; }
+.logo-upload__preview { width: 64px; height: 64px; object-fit: contain; border: 1px solid var(--c-grey-300); border-radius: var(--r-md); background: var(--c-white); margin-top: 1.4rem; }

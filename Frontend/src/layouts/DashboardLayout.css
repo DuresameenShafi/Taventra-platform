@@ -1,0 +1,27 @@
+.dash { min-height: 100vh; display: grid; grid-template-columns: 250px 1fr; }
+.dash__topbar { display: none; }
+.dash__brand { font-family: var(--font-display); font-size: var(--fs-lg); }
+.dash__sidebar { background: var(--c-emerald-900); color: var(--c-cream); padding: var(--sp-5) var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-5); position: sticky; top: 0; height: 100vh; }
+.dash__sidebar-head { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--sp-3); }
+.dash__close, .dash__burger { display: none; background: none; border: 0; color: inherit; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+.dash__nav { display: flex; flex-direction: column; gap: var(--sp-1); flex: 1; }
+.dash__foot { display: flex; flex-direction: column; gap: var(--sp-1); border-top: 1px solid rgba(255,255,255,0.14); padding-top: var(--sp-4); }
+.dash__link { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; padding: 0 var(--sp-3); border-radius: var(--r-md); color: rgba(246,242,233,0.78); text-decoration: none; font-size: var(--fs-sm); font-weight: 500; background: none; border: 0; cursor: pointer; text-align: left; transition: background var(--ease), color var(--ease); }
+.dash__link:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.dash__link.active { background: var(--c-cream); color: var(--c-emerald-900); }
+.dash__main { padding: var(--sp-6); min-width: 0; }
+.dash__scrim { display: none; }
+
+@media (max-width: 900px) {
+  .dash { grid-template-columns: 1fr; }
+  .dash__topbar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); background: var(--c-emerald-900); color: var(--c-cream); position: sticky; top: 0; z-index: 20; }
+  .dash__burger, .dash__close { display: inline-flex; }
+  .dash__sidebar { position: fixed; inset: 0 auto 0 0; width: 270px; max-width: 85vw; z-index: 40; transform: translateX(-100%); transition: transform var(--ease); }
+  .dash__sidebar.is-open { transform: none; }
+  .dash__scrim { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 30; }
+  .dash__main { padding: var(--sp-4); }
+}
+.dash__switch { display: grid; gap: var(--sp-2); }
+.dash__switch select { min-height: 44px; padding: 0 var(--sp-3); border-radius: var(--r-md); border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; }
+.dash__switch select option { color: var(--c-ink); }
+.dash__add { color: rgba(246,242,233,0.7); font-size: var(--fs-sm); padding: 0 var(--sp-1); }

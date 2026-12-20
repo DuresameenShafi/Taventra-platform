@@ -1,0 +1,6 @@
+.steps { list-style: none; padding: 0; margin: 0 0 var(--sp-5); display: grid; gap: var(--sp-3); }
+.steps li { display: flex; align-items: center; gap: var(--sp-3); color: var(--c-grey-500); }
+.steps li.is-done { color: var(--c-ink); }
+.steps li.is-done svg { color: var(--c-emerald-600); }
+.spin { animation: spin 0.8s linear infinite; }
+.store-url { display: block; margin-top: var(--sp-1); padding: var(--sp-2) var(--sp-3); background: var(--c-emerald-50); border-radius: var(--r-sm); word-break: break-all; }
