@@ -9,7 +9,11 @@ import pg from 'pg';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { computeAnalytics } from './analytics.js';
-import { answer } from './chatbot.js';
+import {
+  AssistantConfigurationError,
+  AssistantProviderError,
+  generateAssistantReply,
+} from './aiProxy.js';
 import { ORDER_STATUSES } from './constants.js';
 import { setSession, clearSession, readSession } from './cookies.js';
 import { sendMail } from './mailer.js';
@@ -537,8 +541,22 @@ app.post('/api/public/businesses/:id/chat', async (req, res) => {
     pool.query(`SELECT ${PRODUCT_COLS} FROM products WHERE business_id = $1 AND status = 'active'`, [req.params.id]),
     pool.query('SELECT status, items FROM orders WHERE business_id = $1', [req.params.id]),
   ]);
-  res.json(answer(message, { business: biz, cfg, products: withIsoDates(p.rows), orders: o.rows },
-    req.body.context?.productId));
+  try {
+    const reply = await generateAssistantReply(
+      message,
+      { business: biz, cfg, products: withIsoDates(p.rows), orders: o.rows },
+      req.body.context?.productId,
+    );
+    res.json(reply);
+  } catch (error) {
+    if (error instanceof AssistantConfigurationError)
+      throw new HttpError(503, error.message, 'AI_UNAVAILABLE');
+    if (error instanceof AssistantProviderError) {
+      console.error('AI service request failed:', error.cause || error);
+      throw new HttpError(502, 'The AI assistant is temporarily unavailable. Please try again.', 'AI_PROVIDER_ERROR');
+    }
+    throw error;
+  }
 });
 
 // ---------- 404 and error handlers ----------
