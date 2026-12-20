@@ -1,4 +1,4 @@
-const BASE = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+const BASE = import.meta.env.VITE_API_URL || '/api';
 
 // The login lives in an httpOnly cookie, so every request sends credentials: 'include'
 async function request(path, { method = 'GET', body } = {}) {
